@@ -6,6 +6,7 @@
     <RootNamespace>UT2___Proyecto</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <UseAppHost>false</UseAppHost>
   </PropertyGroup>
 
 </Project>
