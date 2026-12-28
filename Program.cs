@@ -1,31 +1,28 @@
 ﻿//Precios de los productos del menú de la cafetería Pausa
-double precioCafe = 1.60;
-double precioChocolate = 1.80;
-double precioCola = 1.70;
-double precioBollo = 1.25;
-double precioDonut = 1.45;
-double precioGalleta = 1.60;
-double precioLeche = 0.20;
-double precioSirope = 0.30;
-double precioSalsa = 0.40;
+decimal precioCafe = 1.60m;
+decimal precioChocolate = 1.80m;
+decimal precioCola = 1.70m;
+decimal precioBollo = 1.25m;
+decimal precioDonut = 1.45m;
+decimal precioGalleta = 1.60m;
+decimal precioLeche = 0.20m;
+decimal precioSirope = 0.30m;
+decimal precioSalsa = 0.40m;
 
-double precioFinal = 0;
-string nombreCliente = "";
-string numeroTelefono = "";
-string localidad = "";
-string calleYNumero = "";
-string piso = "";
-string puerta = "";
-int productosSeleccionados = 0;
-int extrasSeleccionadas = 0;
 
 // MENU PRINCIPAL CON OPCIONES
 int opcion = 0;
 Console.WriteLine("Bienvenido al cafetería Pausa");
 Console.WriteLine("Introduzca su nombre: ");
-nombreCliente = Console.ReadLine()!;
+
 do{
-    
+    decimal precioFinal = 0;
+    int productosSeleccionados = 0;
+    int extrasSeleccionadas = 0;
+    decimal saldo = 67.00m;
+
+    string nombreCliente = Console.ReadLine()!;
+
     Console.WriteLine();
     Console.WriteLine("======================");
     Console.WriteLine("=== MENÚ PRINCIPAL ===");
@@ -71,34 +68,45 @@ do{
                     Console.WriteLine("Opción no válida. Inténtalo de nuevo.");
                     continue;
                 }
-                productosSeleccionados += 1;
-                double precio = 0;
+                
+                decimal precio = 0;
                 switch (producto)
                 {
                     case 1:
-                        Console.WriteLine("");
+                        Console.WriteLine("Has elegido un café.");
                         precio = precioCafe;
                         precioFinal += precio;
+                        productosSeleccionados += 1;
                         break;
                     case 2:
+                        Console.WriteLine("Has elegido chocolate caliente.");
                         precio = precioChocolate;
                         precioFinal += precio;
+                        productosSeleccionados += 1;
                         break;
                     case 3:
+                        Console.WriteLine("Has elegido Coca-Cola.");
                         precio = precioCola;
                         precioFinal += precio;
+                        productosSeleccionados += 1;
                         break;
                     case 4:
+                        Console.WriteLine("Has elegido un bollo.");
                         precio = precioBollo;
                         precioFinal += precio;
+                        productosSeleccionados += 1;
                         break;
                     case 5:
+                        Console.WriteLine("Has elegido un dónut.");
                         precio = precioDonut;
                         precioFinal += precio;
+                        productosSeleccionados += 1;
                         break;
                     case 6:
+                        Console.WriteLine("Has elegido una galleta.");
                         precio = precioGalleta;
                         precioFinal += precio;
+                        productosSeleccionados += 1;
                         break;
                     case 7:
                         Console.WriteLine("Has seleccionado opción 7: Extras");
@@ -122,17 +130,17 @@ do{
                                 Console.WriteLine("Opción no válida. Inténtalo de nuevo.");
                                 continue;
                             }
-                                
-                            extrasSeleccionadas += 1;
-                            double precioExtra = 0;
-                            switch (producto)
+
+                            decimal precioExtra = 0;
+                            switch (extra)
                             {
                                 case 1:
                                     if (lecheElegigo == 0)
                                     {
                                         precioExtra = precioLeche;
                                         precioFinal += precioExtra;
-                                        lecheElegigo++;
+                                        lecheElegigo = 1;
+                                        extrasSeleccionadas += 1;
                                     }
                                     else
                                     {
@@ -144,7 +152,8 @@ do{
                                     {
                                         precioExtra = precioSirope;
                                         precioFinal += precioExtra;
-                                        siropeElegigo++;
+                                        siropeElegigo = 1;
+                                        extrasSeleccionadas += 1;
                                     }
                                     else
                                     {
@@ -157,7 +166,8 @@ do{
                                     {
                                         precioExtra = precioSalsa;
                                         precioFinal += precioExtra;
-                                        salsaElegiga++;
+                                        salsaElegiga = 1;
+                                        extrasSeleccionadas += 1;
                                     }
                                     else
                                     {
@@ -182,9 +192,9 @@ do{
 
             while (true)
             {
-                Console.WriteLine("¿Desea el pedido para llevar?");
-                Console.WriteLine("Seleccione una opción (sí o no): ");
                 Console.WriteLine();
+                Console.WriteLine("¿Quieres tu pedido con entrega a domicilio?");
+                Console.WriteLine("Seleccione una opción (sí o no): ");
                 string paraLlevar = Console.ReadLine()!;
                 if (paraLlevar != "sí" && paraLlevar != "si" && paraLlevar != "no")
                 {
@@ -193,27 +203,107 @@ do{
                 }
                 else if (paraLlevar == "sí" || paraLlevar == "si")
                 {
+                    string? piso = null;
+                    string? puerta = null;
+
                     Console.WriteLine("Has seleccionado pedido para llevar.");
-                    Console.WriteLine("Introduzca su número de teléfono:");
-                    numeroTelefono = Console.ReadLine()!;
 
                     Console.WriteLine("Introduzca su localidad:");
-                    localidad = Console.ReadLine()!;
+                    string localidad = Console.ReadLine()!;
 
                     Console.WriteLine("Introduzca calle y el número del edificio:");
-                    calleYNumero = Console.ReadLine()!;
+                    string calleYNumero = Console.ReadLine()!;
 
                     Console.WriteLine("Introduzca el piso:");
-                    piso = Console.ReadLine()!;
+                    piso = Console.ReadLine();
 
                     Console.WriteLine("Introduzca el número de la puerta:");
-                    puerta = Console.ReadLine()!;
-                    break;
+                    puerta = Console.ReadLine();
+                    Console.WriteLine();
+
+                    //Pago
+                    Console.WriteLine("Precio del pedido: " + precioFinal);
+                    Console.WriteLine("Introduce el importe a pagar");
+                    decimal importe = decimal.Parse(Console.ReadLine()!);
+                    if (importe >= precioFinal)
+                    {
+                        if (saldo >= importe)// сделать в цикле чтобы оно запрашивало еще после неверного ввода.
+                        {
+                            saldo -= precioFinal;
+
+                            //Ticket
+                            Console.WriteLine("================");
+                            Console.WriteLine("==== Ticket ====");
+                            Console.WriteLine("================");
+                            Console.WriteLine("Nombre del cliente: " + nombreCliente);
+                            Console.WriteLine("Productos: " + productosSeleccionados);
+                            Console.WriteLine("Extras: " + extrasSeleccionadas);
+                            Console.WriteLine("Precio: " + precioFinal);
+                            Console.WriteLine("Cambio a devolver: " + (importe - precioFinal));
+                            Console.WriteLine("Saldo: " + saldo);
+                            Console.WriteLine("===============");
+                            Console.WriteLine();
+                            Console.WriteLine("Envio: sí");
+                            Console.WriteLine("Localidad: " + localidad);
+                            Console.WriteLine("Calle y número del edificio: " + calleYNumero);
+                            Console.WriteLine("Piso: " + piso);
+                            Console.WriteLine("Puerta: " + puerta);
+                            string l = Console.ReadLine()!;
+                            break;
+                        }
+                        else
+                        {
+                            Console.WriteLine();
+                            Console.WriteLine("Saldo insuficiente");
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine();
+                        Console.WriteLine("Importe insuficiente");
+                    }
                 }
                 else
                 {
                     Console.WriteLine("Has seleccionado pedido para consumir en el local.");
                     Console.WriteLine("Acérquese al mostrador para recoger su pedido.");
+                    Console.WriteLine();
+
+                    //Pago
+                    Console.WriteLine("Precio del pedido: " + precioFinal);
+                    Console.WriteLine("Introduce el importe a pagar");
+                    decimal importe = decimal.Parse(Console.ReadLine()!);
+                    if (importe >= precioFinal)
+                    {
+                        if (saldo >= importe)
+                        {
+                            saldo -= precioFinal;
+
+                            //Ticket
+                            Console.WriteLine("================");
+                            Console.WriteLine("==== Ticket ====");
+                            Console.WriteLine("================");
+                            Console.WriteLine("Nombre del cliente: " + nombreCliente);
+                            Console.WriteLine("Productos: " + productosSeleccionados);
+                            Console.WriteLine("Extras: " + extrasSeleccionadas);
+                            Console.WriteLine("Precio: " + precioFinal);
+                            Console.WriteLine("Cambio a devolver: " + (importe - precioFinal));
+                            Console.WriteLine("Saldo: " + saldo);
+                            Console.WriteLine("===============");
+                            Console.WriteLine();
+                            Console.WriteLine("Envio: no");
+                        }
+                        else
+                        {
+                            Console.WriteLine();
+                            Console.WriteLine("Saldo insuficiente");
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine();
+                        Console.WriteLine("Importe insuficiente");
+                    }
                     break;
                 }
             }
