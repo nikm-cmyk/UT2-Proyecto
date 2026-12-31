@@ -1,13 +1,10 @@
 ﻿//Precios de los productos del menú de la cafetería Pausa
-decimal precioCafe = 1.60m;
-decimal precioChocolate = 1.80m;
-decimal precioCola = 1.70m;
-decimal precioBollo = 1.25m;
-decimal precioDonut = 1.45m;
-decimal precioGalleta = 1.60m;
-decimal precioLeche = 0.20m;
-decimal precioSirope = 0.30m;
-decimal precioSalsa = 0.40m;
+string[] productos = {"Café", "Chocolate caliente", "Caca-cola", "Bollo", "Dónut", "Galleta"};
+string[] extras = {"Leche extra", "Sirope", "Salsa"};
+
+decimal[] precioProductos = {1.60m, 1.80m, 1.70m, 1.25m, 1.45m, 1.60m};
+decimal[] precioExtras = {0.20m, 0.30m, 0.40m};
+
 
 int descuento = 5;
 
@@ -25,44 +22,21 @@ int opcion = 0;
 
 do{
     decimal precioFinal = 0;
-    int productosSeleccionados = 0;
-    int extrasSeleccionadas = 0;
-    int lecheElegigo = 0; 
-    int siropeElegigo = 0;
-    int salsaElegiga = 0;
+    List<string> productosSeleccionados = new List<string>();
+    List<string> extrasSeleccionadas = new List<string>();
 
-    Console.WriteLine();
-    Console.WriteLine("Bienvenido al cafetería Pausa");
     string nombreCliente;
 
-    do
-    {
-        Console.WriteLine("Introduzca su nombre: ");
-        nombreCliente = Console.ReadLine()!;
-
-        if (nombreCliente == "")
-        {
-            Console.WriteLine("El nombre no puede estar vacío.");
-        }
-
-    } while (nombreCliente == "");
-
-    Console.WriteLine();
-    Console.WriteLine("======================");
-    Console.WriteLine("=== MENÚ PRINCIPAL ===");
-    Console.WriteLine("======================");
-    Console.WriteLine("1 - Realizar un pedido");
-    Console.WriteLine("2 - Consultar la estadística");
-    Console.WriteLine("3 - Salir");
+    MenuPrincipal(); // mostrar menu principal
     
     Console.WriteLine("");
     Console.Write("Seleccione una opción: ");
     opcion = int.Parse(Console.ReadLine()!);
 
     //Validación de la opción seleccionada
-    if (opcion < 1 || opcion > 4)
+    if (opcion < 1 || opcion > 3)
     {
-        Console.WriteLine("Opción no válida. Por favor, seleccione una opción del 1 al 4.");
+        Console.WriteLine("Opción no válida. Inténtalo de nuevo.");
         continue;
     }
 
@@ -71,148 +45,88 @@ do{
         case 1: //realizar un pedido
             Console.WriteLine("Has seleccionado opción 1: Realizar un pedido");
             Console.WriteLine();
-            while(true){
-                Console.WriteLine("================");
-                Console.WriteLine("--- MENU PRODUCTOS ---"); 
-                Console.WriteLine("================");
-                Console.WriteLine("1 - Café: " + precioCafe + "€");
-                Console.WriteLine("2 - Chocolate caliente: " + precioChocolate + "€");
-                Console.WriteLine("3 - Coca-Cola: " + precioCola + "€");
-                Console.WriteLine("4 - Bollo: " + precioBollo + "€");
-                Console.WriteLine("5 - Donut: " + precioDonut + "€");
-                Console.WriteLine("6 - Galleta: " + precioGalleta + "€");
-                Console.WriteLine("7 - Extras");
-                Console.WriteLine("8 - Continuar");
+            do //introducir el nombre
+            {
+                Console.WriteLine("Introduzca su nombre: ");
+                nombreCliente = Console.ReadLine()!;
+
+                if (nombreCliente == "")
+                {
+                    Console.WriteLine("El nombre no puede estar vacío.");
+                }
+
+            } while (nombreCliente == "");
+
+            while(true) //elegir productos
+            {
+                MenuDeProductos(productos, precioProductos);
 
                 Console.WriteLine();
                 Console.Write("Elija el producto que desea pedir: ");
                 int producto = int.Parse(Console.ReadLine()!);
 
-                if (producto < 1 || producto > 8)
+                if (producto < 0 || producto > 7)
                 {
                     Console.WriteLine("Opción no válida. Inténtalo de nuevo.");
                     continue;
                 }
-                
-                decimal precio = 0;
-                switch (producto)
+
+                if (producto == 6) //extras
                 {
-                    case 1:
-                        Console.WriteLine("Has elegido un café.");
-                        precio = precioCafe;
-                        precioFinal += precio;
-                        productosSeleccionados += 1;
-                        break;
-                    case 2:
-                        Console.WriteLine("Has elegido chocolate caliente.");
-                        precio = precioChocolate;
-                        precioFinal += precio;
-                        productosSeleccionados += 1;
-                        break;
-                    case 3:
-                        Console.WriteLine("Has elegido Coca-Cola.");
-                        precio = precioCola;
-                        precioFinal += precio;
-                        productosSeleccionados += 1;
-                        break;
-                    case 4:
-                        Console.WriteLine("Has elegido un bollo.");
-                        precio = precioBollo;
-                        precioFinal += precio;
-                        productosSeleccionados += 1;
-                        break;
-                    case 5:
-                        Console.WriteLine("Has elegido un dónut.");
-                        precio = precioDonut;
-                        precioFinal += precio;
-                        productosSeleccionados += 1;
-                        break;
-                    case 6:
-                        Console.WriteLine("Has elegido una galleta.");
-                        precio = precioGalleta;
-                        precioFinal += precio;
-                        productosSeleccionados += 1;
-                        break;
-                    case 7:// Extras
-                        Console.WriteLine("Has seleccionado opción 7: Extras");
-                        while(true){
-                            Console.WriteLine();
-                            Console.WriteLine("================");
-                            Console.WriteLine("1 - Leche extra: " + precioLeche + "€");
-                            Console.WriteLine("2 - Sirope: " + precioSirope + "€");
-                            Console.WriteLine("3 - Salsa de cholocate: " + precioSalsa + "€");
-                            Console.WriteLine("4 - Continuar");
-                                
-                            Console.WriteLine();
-                            Console.Write("Elija extra que desea pedir: ");
-                            int extra = int.Parse(Console.ReadLine()!);
-
-                            if (extra < 1 || extra > 4)
+                    if (productosSeleccionados.Count != 0)
+                    {
+                        Console.WriteLine("Has seleccionado opción 6: Extras");
+                        int extra = 5;
+                        do
+                        {
+                            do
                             {
-                                Console.WriteLine("Opción no válida. Inténtalo de nuevo.");
-                                continue;
-                            }
+                                MenuExtras(extras, precioExtras);
+                                Console.Write("Elija extra que desea pedir: ");
+                                extra = int.Parse(Console.ReadLine()!);
+                                if (extra < 0 || extra > 3)
+                                {
+                                    Console.WriteLine("Opción no válida. Inténtalo de nuevo.");
+                                }
+                            }while(extra < 0 || extra > 3);
 
-                            decimal precioExtra = 0;
-                            switch (extra)
+                            if (extra != 3)
                             {
-                                case 1:
-                                    if (lecheElegigo == 0)
+                                Console.WriteLine("Has elejido " + extras[extra]);
+                                bool existe = extrasSeleccionadas.Contains(extras[extra]);
+                                if (existe == false)
+                                {
+                                    precioFinal += precioExtras[extra];
+                                    extrasSeleccionadas.Add(extras[extra]);
+                                }
+                                else
+                                {
+                                    string quitarExtra = "";
+                                    do
                                     {
-                                        precioExtra = precioLeche;
-                                        precioFinal += precioExtra;
-                                        lecheElegigo = 1;
-                                        extrasSeleccionadas += 1;
-                                    }
-                                    else
-                                    {
-                                        Console.WriteLine("Esta opción ya está elegiga.");
-                                    }
-                                    break;
-                                case 2:
-                                    if (siropeElegigo == 0)
-                                    {
-                                        precioExtra = precioSirope;
-                                        precioFinal += precioExtra;
-                                        siropeElegigo = 1;
-                                        extrasSeleccionadas += 1;
-                                    }
-                                    else
-                                    {
-                                        Console.WriteLine("Esta opción ya está elegiga.");
-                                    }
-                                    break;
-                                case 3:
+                                        Console.WriteLine("Esta opción ya esta elejida.");
+                                        Console.Write("¿Quieres quitar esta opción? (sí/no)");
+                                        quitarExtra = Console.ReadLine()!;
+                                    }while(quitarExtra != "si" && quitarExtra != "sí" && quitarExtra != "no");
                                     
-                                    if (salsaElegiga == 0)
+                                    if (quitarExtra == "sí" || quitarExtra == "si")
                                     {
-                                        precioExtra = precioSalsa;
-                                        precioFinal += precioExtra;
-                                        salsaElegiga = 1;
-                                        extrasSeleccionadas += 1;
+                                        extrasSeleccionadas.Remove(extras[extra]);
+                                        
                                     }
-                                    else
-                                    {
-                                        Console.WriteLine("Esta opción ya está elegiga.");
-                                    }
-                                    break;
-                                default:
-                                    break;
+                                }
+                                MostrarProductosSeleccionados(productosSeleccionados, extrasSeleccionadas, precioFinal);
                             }
-                            if (extra == 4)
-                            {
-                                break;
-                            }
-                        }
-                    Console.WriteLine();
-                    Console.WriteLine("Productos: " + productosSeleccionados);
-                    Console.WriteLine("Extras: " + extrasSeleccionadas);
-                    Console.WriteLine();
-                    break;
+                        }while(extra != 3);
+                    }
+                    else
+                    {
+                        Console.WriteLine("Elija un producto");
+                    }
                 }
-                if (producto == 8)
+                else if (producto == 7)//continuar
                 {
-                    if (productosSeleccionados > 0)
+                    if (productosSeleccionados.Count != 0)
                     {
                         break;
                     }
@@ -221,10 +135,14 @@ do{
                         Console.WriteLine("Elija un producto");
                     }
                 }
-                Console.WriteLine();
-                Console.WriteLine("Productos: " + productosSeleccionados);
-                Console.WriteLine("Extras: " + extrasSeleccionadas);
-                Console.WriteLine();
+                else //productos
+                {
+                    Console.WriteLine("Has elejido " + productos[producto]);
+                    precioFinal += precioProductos[producto];
+                    productosSeleccionados.Add(productos[producto]);
+                }
+                
+                MostrarProductosSeleccionados(productosSeleccionados, extrasSeleccionadas, precioFinal);
             }
 
             while (true) // para pagar
@@ -319,8 +237,18 @@ do{
                             Console.WriteLine("==== Ticket ====");
                             Console.WriteLine("================");
                             Console.WriteLine("Nombre del cliente: " + nombreCliente);
-                            Console.WriteLine("Productos: " + productosSeleccionados);
-                            Console.WriteLine("Extras: " + extrasSeleccionadas);
+                            Console.Write("Productos: ");
+                            for (int i = 0; i < productosSeleccionados.Count; i++)
+                            {
+                                Console.Write(productosSeleccionados[i] + ", ");
+                            }
+                            Console.WriteLine();
+                            Console.Write("Extras: ");
+                            for (int i = 0; i < extrasSeleccionadas.Count; i++)
+                            {
+                                Console.Write(extrasSeleccionadas[i] + ", ");
+                            }
+                            Console.WriteLine();
                             Console.WriteLine("Precio: " + precioFinal);
                             Console.WriteLine("Importe entregado: " + importe);
                             Console.WriteLine("Cambio a devolver: " + (importe - precioFinal));
@@ -422,8 +350,18 @@ do{
                             Console.WriteLine("==== Ticket ====");
                             Console.WriteLine("================");
                             Console.WriteLine("Nombre del cliente: " + nombreCliente);
-                            Console.WriteLine("Productos: " + productosSeleccionados);
-                            Console.WriteLine("Extras: " + extrasSeleccionadas);
+                            Console.Write("Productos: ");
+                            for (int i = 0; i < productosSeleccionados.Count; i++)
+                            {
+                                Console.Write(productosSeleccionados[i] + ", ");
+                            }
+                            Console.WriteLine();
+                            Console.Write("Extras: ");
+                            for (int i = 0; i < extrasSeleccionadas.Count; i++)
+                            {
+                                Console.Write(extrasSeleccionadas[i] + ", ");
+                            }
+                            Console.WriteLine();
                             Console.WriteLine("Precio: " + precioFinal);
                             Console.WriteLine("Importe entregado: " + importe);
                             Console.WriteLine("Cambio a devolver: " + (importe - precioFinal));
@@ -486,10 +424,70 @@ do{
         case 3:
             Console.WriteLine("🌸 ¡Gracias por utilizar nuestros servicios! ¡Hasta pronto!");
             break;
-        default:
-            Console.WriteLine("Opción no válida");
-            continue;
     }
 }while(opcion != 3);
 
 
+static void MenuPrincipal()
+{
+    Console.WriteLine();
+    Console.WriteLine("Bienvenido al cafetería Pausa");
+    Console.WriteLine();
+    Console.WriteLine("======================");
+    Console.WriteLine("=== MENÚ PRINCIPAL ===");
+    Console.WriteLine("======================");
+    Console.WriteLine("1 - Realizar un pedido");
+    Console.WriteLine("2 - Consultar la estadística");
+    Console.WriteLine("3 - Salir");
+}
+
+static void MenuDeProductos(string[] productos, decimal[] precioProductos)
+{
+    Console.WriteLine("========================");
+    Console.WriteLine("==== MENU PRODUCTOS ===="); 
+    Console.WriteLine("========================");
+
+    for (int i = 0; i < productos.Length; i++)
+    {
+        Console.WriteLine(i + " - " + productos[i] + ": " + precioProductos[i] + "€");
+    }
+
+    Console.WriteLine("6 - Extras");
+    Console.WriteLine("7 - Continuar");
+    Console.WriteLine();
+}
+
+static void MenuExtras(string[] extras, decimal[] precioExtras)
+{
+    Console.WriteLine("=====================");
+    Console.WriteLine("==== MENU EXTRAS ===="); 
+    Console.WriteLine("=====================");
+
+    for (int i = 0; i < extras.Length; i++)
+    {
+        Console.WriteLine(i + " - " + extras[i] + ": " + precioExtras[i] + "€");
+    }
+
+    Console.WriteLine("3 - Continuar");
+    Console.WriteLine();
+}
+
+
+//mostrar productos y extras que ya están seleccionados
+static void MostrarProductosSeleccionados(List<string> productosSeleccionados, List<string> extrasSeleccionadas, decimal precioFinal)
+{
+    Console.WriteLine();
+    Console.Write("Productos: ");
+    for (int i = 0; i < productosSeleccionados.Count; i++)
+    {
+        Console.Write(productosSeleccionados[i] + ", ");
+    }
+    Console.WriteLine();
+    Console.Write("Extras: ");
+    for (int i = 0; i < extrasSeleccionadas.Count; i++)
+    {
+        Console.Write(extrasSeleccionadas[i] + ", ");
+    }
+    Console.WriteLine();
+    Console.WriteLine("Precio: " + precioFinal);
+}
