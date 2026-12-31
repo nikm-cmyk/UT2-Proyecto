@@ -5,6 +5,7 @@ string[] extras = {"Leche extra", "Sirope", "Salsa"};
 decimal[] precioProductos = {1.60m, 1.80m, 1.70m, 1.25m, 1.45m, 1.60m};
 decimal[] precioExtras = {0.20m, 0.30m, 0.40m};
 
+Dictionary<int, string> tickets = new Dictionary<int, string>();
 
 int descuento = 5;
 
@@ -26,6 +27,8 @@ do{
     List<string> extrasSeleccionadas = new List<string>();
 
     string nombreCliente;
+    string envio = "no";
+    decimal cambio = 0;
 
     MenuPrincipal(); // mostrar menu principal
     
@@ -34,7 +37,7 @@ do{
     opcion = int.Parse(Console.ReadLine()!);
 
     //Validación de la opción seleccionada
-    if (opcion < 1 || opcion > 3)
+    if (opcion < 1 || opcion > 4)
     {
         Console.WriteLine("Opción no válida. Inténtalo de nuevo.");
         continue;
@@ -57,93 +60,8 @@ do{
 
             } while (nombreCliente == "");
 
-            while(true) //elegir productos
-            {
-                MenuDeProductos(productos, precioProductos);
-
-                Console.WriteLine();
-                Console.Write("Elija el producto que desea pedir: ");
-                int producto = int.Parse(Console.ReadLine()!);
-
-                if (producto < 0 || producto > 7)
-                {
-                    Console.WriteLine("Opción no válida. Inténtalo de nuevo.");
-                    continue;
-                }
-
-                if (producto == 6) //extras
-                {
-                    if (productosSeleccionados.Count != 0)
-                    {
-                        Console.WriteLine("Has seleccionado opción 6: Extras");
-                        int extra = 5;
-                        do
-                        {
-                            do
-                            {
-                                MenuExtras(extras, precioExtras);
-                                Console.Write("Elija extra que desea pedir: ");
-                                extra = int.Parse(Console.ReadLine()!);
-                                if (extra < 0 || extra > 3)
-                                {
-                                    Console.WriteLine("Opción no válida. Inténtalo de nuevo.");
-                                }
-                            }while(extra < 0 || extra > 3);
-
-                            if (extra != 3)
-                            {
-                                Console.WriteLine("Has elejido " + extras[extra]);
-                                bool existe = extrasSeleccionadas.Contains(extras[extra]);
-                                if (existe == false)
-                                {
-                                    precioFinal += precioExtras[extra];
-                                    extrasSeleccionadas.Add(extras[extra]);
-                                }
-                                else
-                                {
-                                    string quitarExtra = "";
-                                    do
-                                    {
-                                        Console.WriteLine("Esta opción ya esta elejida.");
-                                        Console.Write("¿Quieres quitar esta opción? (sí/no)");
-                                        quitarExtra = Console.ReadLine()!;
-                                    }while(quitarExtra != "si" && quitarExtra != "sí" && quitarExtra != "no");
-                                    
-                                    if (quitarExtra == "sí" || quitarExtra == "si")
-                                    {
-                                        extrasSeleccionadas.Remove(extras[extra]);
-                                        
-                                    }
-                                }
-                                MostrarProductosSeleccionados(productosSeleccionados, extrasSeleccionadas, precioFinal);
-                            }
-                        }while(extra != 3);
-                    }
-                    else
-                    {
-                        Console.WriteLine("Elija un producto");
-                    }
-                }
-                else if (producto == 7)//continuar
-                {
-                    if (productosSeleccionados.Count != 0)
-                    {
-                        break;
-                    }
-                    else
-                    {
-                        Console.WriteLine("Elija un producto");
-                    }
-                }
-                else //productos
-                {
-                    Console.WriteLine("Has elejido " + productos[producto]);
-                    precioFinal += precioProductos[producto];
-                    productosSeleccionados.Add(productos[producto]);
-                }
-                
-                MostrarProductosSeleccionados(productosSeleccionados, extrasSeleccionadas, precioFinal);
-            }
+            //seleccionar productos y calcular precio final
+            precioFinal = SeleccionarProductos(productos, precioProductos, extras, precioExtras, productosSeleccionados, extrasSeleccionadas, precioFinal);
 
             while (true) // para pagar
             {
@@ -160,13 +78,14 @@ do{
                 {
                     string? piso = null;
                     string? puerta = null;
+                    envio = "sí";
 
-                    Console.WriteLine("Has seleccionado pedido para llevar.");
+                    Console.WriteLine("Has seleccionado pedido para entregaк a domicilio.");
 
                     Console.WriteLine("Introduzca su localidad:");
                     string localidad = Console.ReadLine()!;
 
-                    Console.WriteLine("Introduzca calle y el número del edificio:");
+                    Console.WriteLine("Introduzca la calle y el número del edificio:");
                     string calleYNumero = Console.ReadLine()!;
 
                     Console.WriteLine("Introduzca el piso:");
@@ -176,44 +95,7 @@ do{
                     puerta = Console.ReadLine();
                     Console.WriteLine();
 
-                    while (true)
-                    {
-                        Console.WriteLine("¿Eres estudiante? (sí/no)");
-                        string respuestaEstudiante = Console.ReadLine()!;
-                        if (respuestaEstudiante == "sí" || respuestaEstudiante == "si")
-                        {
-                            while (true)
-                            {
-                                Console.WriteLine("¿Puedes presentar un documento que acredite que eres estudiante? (sí/no)");
-                                string respuestaDocumento = Console.ReadLine()!;
-                                if (respuestaDocumento == "si" || respuestaDocumento == "sí")
-                                {
-                                    Console.WriteLine("Obtienes un descuento del 5 %");
-                                    precioFinal = precioFinal - (precioFinal * descuento / 100);
-                                    break;
-                                }
-                                else if (respuestaDocumento == "no")
-                                {
-                                    Console.WriteLine("No podemos confirmar que eres estudiante sin un documento que lo acredite.");
-                                    break;
-                                }
-                                else
-                                {
-                                    Console.WriteLine("Respuesta no valida");
-                                }
-                            }
-                            break;
-                        }
-                        else if (respuestaEstudiante == "no")
-                        {
-                            break;
-                        }
-                        else
-                        {
-                            Console.WriteLine("Respuesta no valida");
-                        }
-                    }
-
+                    precioFinal = calculoDescuentoEstudiante(precioFinal, descuento); //calculo de descuento para estudiantes
 
                     //Pago con envio
                     while (true)
@@ -230,28 +112,16 @@ do{
                                 pedidoMasCaro = precioFinal;
                                 clienteMasCaro = nombreCliente;
                             }
-
+                            cambio = importe - precioFinal;
 
                             //Ticket
                             Console.WriteLine("================");
                             Console.WriteLine("==== Ticket ====");
                             Console.WriteLine("================");
                             Console.WriteLine("Nombre del cliente: " + nombreCliente);
-                            Console.Write("Productos: ");
-                            for (int i = 0; i < productosSeleccionados.Count; i++)
-                            {
-                                Console.Write(productosSeleccionados[i] + ", ");
-                            }
-                            Console.WriteLine();
-                            Console.Write("Extras: ");
-                            for (int i = 0; i < extrasSeleccionadas.Count; i++)
-                            {
-                                Console.Write(extrasSeleccionadas[i] + ", ");
-                            }
-                            Console.WriteLine();
-                            Console.WriteLine("Precio: " + precioFinal);
+                            MostrarProductosSeleccionados(productosSeleccionados, extrasSeleccionadas, precioFinal);
                             Console.WriteLine("Importe entregado: " + importe);
-                            Console.WriteLine("Cambio a devolver: " + (importe - precioFinal));
+                            Console.WriteLine("Cambio a devolver: " + cambio);
                             Console.WriteLine("===============");
                             Console.WriteLine();
                             Console.WriteLine("Envio: sí");
@@ -259,6 +129,8 @@ do{
                             Console.WriteLine("Calle y número del edificio: " + calleYNumero);
                             Console.WriteLine("Piso: " + piso);
                             Console.WriteLine("Puerta: " + puerta);
+
+                            ActualizarTickets(nombreCliente, precioFinal, pedidosRealizados, tickets, productosSeleccionados, extrasSeleccionadas, importe, cambio, envio);
                             break;
                         }
                         else
@@ -287,44 +159,7 @@ do{
                 else
                 {
                     Console.WriteLine("Has seleccionado pedido para consumir en el local.");
-                    while (true)
-                    {
-                        Console.WriteLine("¿Eres estudiante? (sí/no)");
-                        string respuestaEstudiante = Console.ReadLine()!;
-                        if (respuestaEstudiante == "sí" || respuestaEstudiante == "si")
-                        {
-                            while (true)
-                            {
-                                Console.WriteLine("¿Puedes presentar un documento que acredite que eres estudiante? (sí/no)");
-                                string respuestaDocumento = Console.ReadLine()!;
-                                if (respuestaDocumento == "si" || respuestaDocumento == "sí")
-                                {
-                                    Console.WriteLine("Obtienes un descuento del 5 %");
-                                    precioFinal = precioFinal - (precioFinal * descuento / 100);
-                                    break;
-                                }
-                                else if (respuestaDocumento == "no")
-                                {
-                                    Console.WriteLine("No podemos confirmar que eres estudiante sin un documento que lo acredite.");
-                                    break;
-                                }
-                                else
-                                {
-                                    Console.WriteLine("Respuesta no valida");
-                                }
-                            }
-                            break;
-                            
-                        }
-                        else if (respuestaEstudiante == "no")
-                        {
-                            break;
-                        }
-                        else
-                        {
-                            Console.WriteLine("Respuesta no valida");
-                        }
-                    }
+                    precioFinal = calculoDescuentoEstudiante(precioFinal, descuento); //calculo de descuento para estudiantes
                     Console.WriteLine();
                     Console.WriteLine("Acérquese al mostrador para recoger su pedido.");
                     Console.WriteLine();
@@ -344,30 +179,21 @@ do{
                                 pedidoMasCaro = precioFinal;
                                 clienteMasCaro = nombreCliente;
                             }
+                            cambio = importe - precioFinal;
 
                             //Ticket
                             Console.WriteLine("================");
                             Console.WriteLine("==== Ticket ====");
                             Console.WriteLine("================");
                             Console.WriteLine("Nombre del cliente: " + nombreCliente);
-                            Console.Write("Productos: ");
-                            for (int i = 0; i < productosSeleccionados.Count; i++)
-                            {
-                                Console.Write(productosSeleccionados[i] + ", ");
-                            }
-                            Console.WriteLine();
-                            Console.Write("Extras: ");
-                            for (int i = 0; i < extrasSeleccionadas.Count; i++)
-                            {
-                                Console.Write(extrasSeleccionadas[i] + ", ");
-                            }
-                            Console.WriteLine();
-                            Console.WriteLine("Precio: " + precioFinal);
+                            MostrarProductosSeleccionados(productosSeleccionados, extrasSeleccionadas, precioFinal);
                             Console.WriteLine("Importe entregado: " + importe);
-                            Console.WriteLine("Cambio a devolver: " + (importe - precioFinal));
+                            Console.WriteLine("Cambio a devolver: " + cambio);
                             Console.WriteLine("===============");
                             Console.WriteLine();
                             Console.WriteLine("Envio: no");
+
+                            ActualizarTickets(nombreCliente, precioFinal, pedidosRealizados, tickets, productosSeleccionados, extrasSeleccionadas, importe, cambio, envio);
                             break;
                         }
                         else
@@ -401,29 +227,14 @@ do{
             }
             break;
         case 2:
-            Console.WriteLine("Has seleccionado opción 3: Consultar la estadística");
-            Console.WriteLine();
-            if (pedidosRealizados > 0)
-            {
-                Console.WriteLine("=====================");
-                Console.WriteLine("==== ESTADÍSTICA ====");
-                Console.WriteLine("=====================");
-                Console.WriteLine("Pedidos realizados: " + pedidosRealizados);
-                Console.WriteLine("Recaudación total: " + recaudacionTotal);
-                Console.WriteLine("Importe medio: " + importeMedio);
-                Console.WriteLine("Pedido más caro: " + pedidoMasCaro);
-                Console.WriteLine("Cliente del pedido más caro: " + clienteMasCaro);
-                Console.WriteLine();
-            }
-            else
-            {
-                Console.WriteLine("No hay pedidos realizados.");
-            }
-            
+            ConsultarEstadistica(pedidosRealizados, recaudacionTotal, importeMedio, pedidoMasCaro, clienteMasCaro);
             continue;
         case 3:
             Console.WriteLine("🌸 ¡Gracias por utilizar nuestros servicios! ¡Hasta pronto!");
             break;
+        case 4:
+            MostrarHistorial(tickets);
+            continue;
     }
 }while(opcion != 3);
 
@@ -431,7 +242,7 @@ do{
 static void MenuPrincipal()
 {
     Console.WriteLine();
-    Console.WriteLine("Bienvenido al cafetería Pausa");
+    Console.WriteLine("Bienvenido a la cafetería Pausa");
     Console.WriteLine();
     Console.WriteLine("======================");
     Console.WriteLine("=== MENÚ PRINCIPAL ===");
@@ -439,6 +250,7 @@ static void MenuPrincipal()
     Console.WriteLine("1 - Realizar un pedido");
     Console.WriteLine("2 - Consultar la estadística");
     Console.WriteLine("3 - Salir");
+    Console.WriteLine("4 - Historial");
 }
 
 static void MenuDeProductos(string[] productos, decimal[] precioProductos)
@@ -490,4 +302,192 @@ static void MostrarProductosSeleccionados(List<string> productosSeleccionados, L
     }
     Console.WriteLine();
     Console.WriteLine("Precio: " + precioFinal);
+}
+
+static decimal SeleccionarProductos(string[] productos, decimal[] precioProductos, string[] extras, decimal[] precioExtras, List<string> productosSeleccionados, List<string> extrasSeleccionadas, decimal precioFinal)
+{
+    while(true) //elegir productos
+    {
+        MenuDeProductos(productos, precioProductos);
+
+        Console.WriteLine();
+        Console.Write("Elija el producto que desea pedir: ");
+        int producto = int.Parse(Console.ReadLine()!);
+
+        if (producto < 0 || producto > 7)
+        {
+            Console.WriteLine("Opción no válida. Inténtalo de nuevo.");
+            continue;
+        }
+
+        if (producto == 6) //extras
+        {
+            if (productosSeleccionados.Count != 0)
+            {
+                Console.WriteLine("Has seleccionado opción 6: Extras");
+                int extra = 5;
+                do
+                {
+                    do
+                    {
+                        MenuExtras(extras, precioExtras);
+                        Console.Write("Elija extra que desea pedir: ");
+                        extra = int.Parse(Console.ReadLine()!);
+                        if (extra < 0 || extra > 3)
+                        {
+                            Console.WriteLine("Opción no válida. Inténtalo de nuevo.");
+                        }
+                    }while(extra < 0 || extra > 3);
+
+                    if (extra != 3)
+                    {
+                        Console.WriteLine("Has elejido " + extras[extra]);
+                        bool existe = extrasSeleccionadas.Contains(extras[extra]);
+                        if (existe == false)
+                        {
+                            precioFinal += precioExtras[extra];
+                            extrasSeleccionadas.Add(extras[extra]);
+                        }
+                        else // quitar extra repetido
+                        {
+                            string quitarExtra = "";
+                            do
+                            {
+                                Console.WriteLine("Esta opción ya esta elejida.");
+                                Console.Write("¿Quieres quitar esta opción? (sí/no)");
+                                quitarExtra = Console.ReadLine()!;
+                            }while(quitarExtra != "si" && quitarExtra != "sí" && quitarExtra != "no");
+                            
+                            if (quitarExtra == "sí" || quitarExtra == "si")
+                            {
+                                extrasSeleccionadas.Remove(extras[extra]);
+                                precioFinal -= precioExtras[extra];
+                            }
+                        }
+                        MostrarProductosSeleccionados(productosSeleccionados, extrasSeleccionadas, precioFinal);
+                    }
+                }while(extra != 3);
+            }
+            else
+            {
+                Console.WriteLine("Elija un producto");
+            }
+        }
+        else if (producto == 7)//continuar
+        {
+            if (productosSeleccionados.Count != 0)
+            {
+                break;
+            }
+            else
+            {
+                Console.WriteLine("Elija un producto");
+            }
+        }
+        else //productos
+        {
+            Console.WriteLine("Has elegido " + productos[producto]);
+            precioFinal += precioProductos[producto];
+            productosSeleccionados.Add(productos[producto]);
+        }
+                
+        MostrarProductosSeleccionados(productosSeleccionados, extrasSeleccionadas, precioFinal);
+    }
+    return precioFinal;
+}
+
+
+static decimal calculoDescuentoEstudiante(decimal precioFinal, int descuento)
+{
+    while (true)
+    {
+        Console.WriteLine("¿Eres estudiante? (sí/no)");
+        string respuestaEstudiante = Console.ReadLine()!;
+        if (respuestaEstudiante == "sí" || respuestaEstudiante == "si")
+        {
+            while (true)
+            {
+                Console.WriteLine("¿Puedes presentar un documento que acredite que eres estudiante? (sí/no)");
+                string respuestaDocumento = Console.ReadLine()!;
+                if (respuestaDocumento == "si" || respuestaDocumento == "sí")
+                {
+                    Console.WriteLine("Obtienes un descuento del 5 %");
+                    precioFinal = precioFinal - (precioFinal * descuento / 100);
+                    break;
+                }
+                else if (respuestaDocumento == "no")
+                {
+                    Console.WriteLine("No podemos confirmar que eres estudiante sin un documento que lo acredite.");
+                    break;
+                }
+                else
+                {
+                    Console.WriteLine("Respuesta no valida");
+                }
+            }
+            break;
+        }
+        else if (respuestaEstudiante == "no")
+        {
+            break;
+        }
+        else
+        {
+            Console.WriteLine("Respuesta no valida");
+        }
+    }
+    return precioFinal;
+}
+
+static void ConsultarEstadistica(int pedidosRealizados, decimal recaudacionTotal, decimal importeMedio, decimal pedidoMasCaro, string clienteMasCaro)
+{
+    Console.WriteLine("Has seleccionado opción 3: Consultar la estadística");
+    Console.WriteLine();
+    if (pedidosRealizados > 0)
+    {
+        Console.WriteLine("=====================");
+        Console.WriteLine("==== ESTADÍSTICA ====");
+        Console.WriteLine("=====================");
+        Console.WriteLine("Pedidos realizados: " + pedidosRealizados);
+        Console.WriteLine("Recaudación total: " + recaudacionTotal);
+        Console.WriteLine("Importe medio: " + importeMedio);
+        Console.WriteLine("Pedido más caro: " + pedidoMasCaro);
+        Console.WriteLine("Cliente del pedido más caro: " + clienteMasCaro);
+        Console.WriteLine();
+    }
+    else
+    {
+        Console.WriteLine("No hay pedidos realizados.");
+    }
+}
+
+static void ActualizarTickets(string nombreCliente, decimal precioFinal, int pedidosRealizados, Dictionary<int, string> tickets, List<string> productosSeleccionados, List<string> extrasSeleccionadas, decimal importe, decimal cambio, string envio)
+{
+    string textoTicket = "Nombre: " + nombreCliente;
+    textoTicket += "\nPrecio: " + precioFinal;
+    textoTicket += "\nImporte: " + importe;
+    textoTicket += "\nCambio: " + cambio;
+    textoTicket += "\nProductos: ";
+    for(int i = 0; i < productosSeleccionados.Count; i++)
+    {
+        textoTicket += productosSeleccionados[i] + ", ";
+    }
+    textoTicket += "\nExtras: ";
+    for(int i = 0; i < extrasSeleccionadas.Count; i++)
+    {
+        textoTicket += extrasSeleccionadas[i] + ", ";
+    }
+    textoTicket += "\nEnvio: " + envio;
+    tickets.Add(pedidosRealizados, textoTicket);
+}
+
+
+static void MostrarHistorial(Dictionary<int, string> tickets)
+{
+    foreach (var elemento in tickets)
+    {
+        Console.WriteLine(elemento.Key);
+        Console.WriteLine(elemento.Value);
+        Console.WriteLine("=================");
+    }
 }
